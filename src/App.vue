@@ -77,7 +77,7 @@ onUnmounted(() => { if (poll !== undefined) window.clearInterval(poll); });
 <template>
 <div class="shell">
   <aside class="sidebar">
-    <div class="brand"><img src="/logo.svg" alt="RevenShadeX emblem"><div><b>REVEN<span>SHADE</span>X</b><small>QUEST COMPLETER</small></div></div>
+    <div class="brand"><img src="/logo.svg" alt="RevenShadeX emblem"><div><b>REVEN<span>SHADE</span>X</b><small>GAME HUB</small></div></div>
     <div class="side-label">WORKSPACE</div>
     <button class="nav" :class="{ active: activeTab === 'library' }" @click="activeTab = 'library'"><span class="nav-icon">▦</span> Game library <i>{{ games.length }}</i></button>
     <button class="nav" :class="{ active: activeTab === 'about' }" @click="activeTab = 'about'"><span class="nav-icon">◈</span> About</button>
@@ -97,7 +97,7 @@ onUnmounted(() => { if (poll !== undefined) window.clearInterval(poll); });
         </article>
       </div>
     </section>
-    <section v-else class="about-panel"><div class="about-logo"><img src="/logo.svg" alt="RevenShadeX"></div><h2>REVEN<span>SHADE</span>X</h2><p>A lightweight Windows game library and launcher. Add your installed games, launch the real executable, and manage active sessions from one place.</p><div class="about-warning"><b>Quest transparency</b><br>This application does not spoof game processes or fake Discord activity. It cannot force or falsify Discord Quest progress. Quest eligibility is controlled by Discord.</div><small>INDEPENDENT PROJECT · NOT AFFILIATED WITH DISCORD</small></section>
+    <section v-else class="about-panel"><div class="about-logo"><img src="/logo.svg" alt="RevenShadeX"></div><h2>REVEN<span>SHADE</span>X</h2><p>A lightweight Windows game library by RevenShadeX. Add installed games, launch real executables, and manage active sessions from one place.</p><div class="about-warning"><b>Discord activity transparency</b><br>This application does not spoof game processes or fake Discord activity. It cannot force or falsify Discord Quest progress. Quest eligibility is controlled by Discord.</div><small>INDEPENDENT PROJECT · NOT AFFILIATED WITH DISCORD</small></section>
     <footer><span>© 2026 REVENShadeX</span><span class="footer-status"><i></i>{{ notice }}</span><span>BUILT FOR WINDOWS</span></footer>
   </main>
 </div>
