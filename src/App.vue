@@ -52,7 +52,7 @@ onUnmounted(()=>{if(poll)clearInterval(poll);});
   <div class="sidebar-bottom"><div class="status-dot"></div><span>LOCAL SESSION</span><small>v1.0.0</small></div>
  </aside>
  <main class="main">
-  <header><div><div class="eyebrow">REVENSH ADEX / DESKTOP</div><h1>{{activeTab==='library'?'Game library':'About this app'}}</h1><p>{{activeTab==='library'?'Launch and manage your installed games.':'A personal desktop utility by RevenShadeX.'}}</p></div><button class="add-btn" @click="addGame" :disabled="activeTab!=='library'">＋ ADD GAME</button></header>
+  <header><div><div class="eyebrow">REVENShadeX / DESKTOP</div><h1>{{activeTab==='library'?'Game library':'About this app'}}</h1><p>{{activeTab==='library'?'Launch and manage your installed games.':'A personal desktop utility by RevenShadeX.'}}</p></div><button class="add-btn" @click="addGame" :disabled="activeTab!=='library'">＋ ADD GAME</button></header>
   <section v-if="activeTab==='library'">
    <div class="stats"><div class="stat"><small>IN LIBRARY</small><strong>{{games.length.toString().padStart(2,'0')}}</strong></div><div class="stat"><small>RUNNING NOW</small><strong class="red">{{running.toString().padStart(2,'0')}}</strong></div><div class="stat"><small>PLATFORM</small><strong class="platform">WINDOWS</strong></div></div>
    <div class="toolbar"><div class="section-title">YOUR GAMES <span>{{filtered.length}} ITEMS</span></div><input v-model="search" placeholder="Search your library..." aria-label="Search games"></div>
