@@ -7,7 +7,7 @@ type Game = { id:string; name:string; executable:string; pid:number|null; added:
 const games=ref<Game[]>([]);
 const search=ref("");
 const activeTab=ref<"library"|"about">("library");
-const notice=ref("Ready");
+const notice.value=ref("Ready");
 const busy=ref(false);
 const filtered=computed(()=>games.value.filter(g=>g.name.toLowerCase().includes(search.value.toLowerCase())));
 const running=computed(()=>games.value.filter(g=>g.pid!==null).length);
@@ -19,14 +19,14 @@ async function addGame(){
  const selected=await open({multiple:false,directory:false,filters:[{name:"Windows executable",extensions:["exe"]}]});
  if(typeof selected!=="string")return;
  const name=selected.split(/[\\/]/).pop()?.replace(/\.exe$/i,"")||"New game";
- if(games.value.some(g=>g.executable.toLowerCase()===selected.toLowerCase())){notice="That executable is already in your library.";return;}
+ if(games.value.some(g=>g.executable.toLowerCase()===selected.toLowerCase())){notice.value="That executable is already in your library.";return;}
  games.value.push({id:crypto.randomUUID(),name,executable:selected,pid:null,added:Date.now()});
- notice=name+" added to library.";
+ notice.value=name+" added to library.";
 }
 async function launch(game:Game){
  if(busy.value)return;busy.value=true;
- try{const pid=await invoke<number>("launch_game",{executable:game.executable});game.pid=pid;notice("".concat(game.name," launched — PID ",pid));}
- catch(e){notice(String(e));}
+ try{const pid=await invoke<number>("launch_game",{executable:game.executable});game.pid=pid;notice.value="".concat(game.name," launched — PID ",pid);}
+ catch(e){notice.value=String(e);}
  finally{busy.value=false;}
 }
 async function stop(game:Game){
